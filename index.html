@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Communication | FAQ Chatbot</title>
+    <style>
+        /* Unique Blue Gradient Background */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* Shouting "Phones" Blue Gradient */
+            background: linear-gradient(135deg, #0d47a1 0%, #42a5f5 100%);
+            color: #333;
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        /* --- SIDE IMAGES STYLING --- */
+        .side-image {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.85; /* Slight transparency to blend better */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        #leftPhoneImage {
+            left: 5%; 
+            width: 260px; 
+            height: auto;
+        }
+
+        #rightMacBookImage {
+            right: 5%; 
+            width: 380px; 
+            height: auto;
+        }
+
+        /* Hide side images on small screens */
+        @media (max-width: 1200px) {
+            .side-image { display: none; }
+        }
+
+        /* --- CHAT CONTAINER STYLING --- */
+        .chat-container {
+            width: 100%;
+            max-width: 450px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            height: 85vh;
+            overflow: hidden;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            z-index: 10; /* Ensures chat stays above the floating images */
+        }
+
+        /* Header Area */
+        .chat-header {
+            background-color: #ffffff;
+            padding: 20px 20px 15px;
+            text-align: center;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .chat-header h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #0d47a1;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .chat-header p {
+            margin: 5px 0 10px;
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .tech-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .tech-icons svg {
+            width: 28px;
+            height: 28px;
+            fill: #0d47a1;
+        }
+
+        /* Chat History */
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #fafbfc;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            scroll-behavior: smooth;
+        }
+
+        /* Bubbles */
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .bot-msg {
+            background-color: #ffffff;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .user-msg {
+            background-color: #0d47a1;
+            color: #ffffff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .typing {
+            font-style: italic;
+            color: #888;
+            font-size: 13px;
+            box-shadow: none;
+            border: none;
+            background: transparent;
+        }
+
+        /* Button Controls */
+        .options-area {
+            padding: 15px 20px;
+            background: #ffffff;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .faq-btn {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            padding: 12px 15px;
+            border-radius: 12px;
+            color: #333;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .faq-btn:hover {
+            background: #e3f2fd;
+            border-color: #90caf9;
+            color: #0d47a1;
+        }
+
+        .dropdown-btn {
+            background: #0d47a1;
+            color: #ffffff;
+            border: none;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .dropdown-btn:hover {
+            background: #1565c0;
+            color: #ffffff;
+        }
+
+        .hidden-options {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="./Apple-iPhone-16-Pro-hero-240909_inline.jpg.large.jpg" alt="iPhone" class="side-image" id="leftPhoneImage">
+    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=600&auto=format&fit=crop" alt="MacBook" class="side-image" id="rightMacBookImage">
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>alex communication</h2>
+            <p>Premium Phones & Accessories</p>
+            <div class="tech-icons">
+                <svg viewBox="0 0 24 24"><path d="M16 1H8C6.34 1 5 2.34 5 4v16c0 1.66 1.34 3 3 3h8c1.66 0 3-1.34 3-3V4c0-1.66-1.34-3-3-3zm-4 20c-.83 0-1.5-.67-1.5-1.5S11.17 18 12 18s1.5.67 1.5 1.5S12.83 21 12 21zm3.5-4H8.5V4h7v13z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            </div>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message bot-msg">
+                Welcome to alex communication! 📱💻 Looking for an iPhone 14 Pro Max, a new MacBook, or some accessories? Tap a question below!
+            </div>
+        </div>
+
+        <div class="options-area">
+            <div class="btn-group" id="visibleQuestions">
+                <button class="faq-btn" onclick="askQuestion('What is the warranty on new devices?')">What is the warranty on new devices?</button>
+                <button class="faq-btn" onclick="askQuestion('Is the iPhone 14 Pro Max in stock?')">Is the iPhone 14 Pro Max in stock?</button>
+                <button class="faq-btn" onclick="askQuestion('Do you sell MacBook accessories?')">Do you sell MacBook accessories?</button>
+                
+                <button class="faq-btn dropdown-btn" id="toggleMoreBtn" onclick="toggleMoreQuestions()">See More Questions ▼</button>
+            </div>
+
+            <div class="hidden-options" id="hiddenQuestions">
+                <button class="faq-btn" onclick="askQuestion('Do you offer screen repairs?')">Do you offer screen repairs?</button>
+                <button class="faq-btn" onclick="askQuestion('Can I trade in my old phone?')">Can I trade in my old phone?</button>
+                <button class="faq-btn" onclick="askQuestion('Are your AirPods authentic?')">Are your AirPods authentic?</button>
+                <button class="faq-btn" onclick="askQuestion('Do you sell screen protectors?')">Do you sell screen protectors?</button>
+                <button class="faq-btn" onclick="askQuestion('What are your delivery options?')">What are your delivery options?</button>
+                <button class="faq-btn" onclick="askQuestion('Do you offer student discounts?')">Do you offer student discounts?</button>
+                <button class="faq-btn" onclick="askQuestion('Where is your store located?')">Where is your store located?</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const faqData = {
+            "What is the warranty on new devices?": [
+                "All brand new devices come with a standard 1-year manufacturer's warranty.",
+                "You get a full 12-month warranty on any new phone or laptop purchased from us.",
+                "New devices are covered by a 1-year warranty against factory defects."
+            ],
+            "Is the iPhone 14 Pro Max in stock?": [
+                "Yes! We currently have the iPhone 14 Pro Max available in Deep Purple and Space Black.",
+                "Absolutely. The 14 Pro Max is in stock. Message our sales team to reserve yours.",
+                "It's available right now! We have multiple storage capacities in stock."
+            ],
+            "Do you sell MacBook accessories?": [
+                "We carry a wide range of hubs, hard shell cases, and Type-C chargers for all MacBooks.",
+                "Yes, we have Magic Mice, protective sleeves, and high-speed hubs available.",
+                "Definitely! Upgrade your setup with our premium MacBook accessories."
+            ],
+            "Do you offer screen repairs?": [
+                "Yes, our technicians offer same-day screen replacements for most iPhone models.",
+                "We provide professional screen repair services using high-quality replacement parts.",
+                "Got a cracked screen? Bring it in! We can usually fix it within a few hours."
+            ],
+            "Can I trade in my old phone?": [
+                "We accept trade-ins! Bring your old device to the store for a quick evaluation.",
+                "Yes, you can swap your current phone to get a massive discount on a new one.",
+                "Trade-ins are welcome. The value depends on the physical condition and battery health."
+            ],
+            "Are your AirPods authentic?": [
+                "100% original. All our Apple products are authentic and can be verified via serial number.",
+                "We only sell genuine Apple accessories. You can verify them on the Apple website.",
+                "Yes, guaranteed authentic. They come sealed with the original manufacturer warranty."
+            ],
+            "Do you sell screen protectors?": [
+                "We stock premium tempered glass and privacy protectors, and we install them for free!",
+                "Yes, we have high-grade screen protectors for all major phone models.",
+                "Protect your screen! We have ceramic and tempered glass options available."
+            ],
+            "What are your delivery options?": [
+                "We offer fast, secure delivery within the city, usually arriving the same day.",
+                "We deliver nationwide! Waybill options are available for orders outside the city.",
+                "Get it delivered straight to your door! Same-day dispatch for orders placed before 2 PM."
+            ],
+            "Do you offer student discounts?": [
+                "Yes! Show your valid student ID in-store to get a discount on selected accessories.",
+                "We love students! Bring your school ID for special deals on MacBooks and accessories.",
+                "We occasionally run student promos. Follow our social media pages to catch the next one!"
+            ],
+            "Where is your store located?": [
+                "We are located in the main tech plaza downtown. Feel free to drop by!",
+                "Our flagship store is open Monday to Saturday. Check our contact page for the exact map.",
+                "We are primarily an online store, but we have a pickup center for verified orders."
+            ]
+        };
+
+        const chatBox = document.getElementById("chatBox");
+
+        function askQuestion(question) {
+            const userBubble = document.createElement("div");
+            userBubble.className = "message user-msg";
+            userBubble.innerText = question;
+            chatBox.appendChild(userBubble);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            const typingBubble = document.createElement("div");
+            typingBubble.className = "message bot-msg typing";
+            typingBubble.innerText = "Typing...";
+            typingBubble.id = "typingIndicator";
+            chatBox.appendChild(typingBubble);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            setTimeout(() => {
+                const indicator = document.getElementById("typingIndicator");
+                if (indicator) indicator.remove();
+
+                const answersArray = faqData[question];
+                const randomIndex = Math.floor(Math.random() * answersArray.length);
+                const botResponse = answersArray[randomIndex];
+
+                const botBubble = document.createElement("div");
+                botBubble.className = "message bot-msg";
+                botBubble.innerText = botResponse;
+                chatBox.appendChild(botBubble);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 700); 
+        }
+
+        function toggleMoreQuestions() {
+            const hiddenDiv = document.getElementById("hiddenQuestions");
+            const toggleBtn = document.getElementById("toggleMoreBtn");
+
+            if (hiddenDiv.style.display === "flex") {
+                hiddenDiv.style.display = "none";
+                toggleBtn.innerText = "See More Questions ▼";
+            } else {
+                hiddenDiv.style.display = "flex";
+                toggleBtn.innerText = "Hide Questions ▲";
+            }
+        }
+    </script>
+</body>
+</html>
